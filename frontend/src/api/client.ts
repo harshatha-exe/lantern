@@ -23,7 +23,6 @@ apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const token = getStoredToken();
   if (token) {
     config.headers.set("Authorization", `Bearer ${token}`);
-    console.log("Attached Authorization Header:", config.headers.get("Authorization"));
   } else {
     console.warn("No token found in localStorage!");
   }
@@ -39,12 +38,9 @@ apiClient.interceptors.response.use(
   (res) => res,
   (error: AxiosError) => {
     if (error.response?.status === 401 || error.response?.status === 403) {
-      console.warn("Token expired or invalid. Logging out...");
+      console.warn("Token expired or invalid. Logging out.");
       setStoredToken(null);
       onUnauthorized?.();
-      if (typeof window !== "undefined" && !window.location.pathname.includes('/login')) {
-          window.location.href = '/login';
-      }
     }
     return Promise.reject(error);
   },

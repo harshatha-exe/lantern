@@ -19,7 +19,7 @@ public class RepoChunk {
     @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
 
-    @Column(columnDefinition = "vector(384)")
+    @Column(columnDefinition = "vector(1024)")
     private String embedding;
 
     public UUID getId() { return id; }

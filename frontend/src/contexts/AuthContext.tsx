@@ -26,20 +26,36 @@ function decodeJwtEmail(token: string): string | null {
   }
 }
 
+function isTokenExpired(token: string): boolean {
+  try {
+    const payload = token.split(".")[1];
+    if (!payload) return true;
+    const json = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
+    if (!json.exp) return true;
+    return json.exp * 1000 <= Date.now();
+  } catch {
+    return true;
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    const stored = getStoredToken();
-    if (stored) {
+  const stored = getStoredToken();
+  if (stored) {
+    if (isTokenExpired(stored)) {
+      setStoredToken(null);
+    } else {
       setToken(stored);
       const email = decodeJwtEmail(stored);
       if (email) setUser({ email });
     }
-    setIsReady(true);
-  }, []);
+  }
+  setIsReady(true);
+}, []);
 
   const applyToken = useCallback((newToken: string) => {
     setStoredToken(newToken);

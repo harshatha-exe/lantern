@@ -106,7 +106,7 @@ To prevent blocking the main thread, the actual analysis runs asynchronously.
 
 The backend recursively maps the directory structure, identifies the tech stack, and packages this telemetry into a single, highly optimized prompt.
 
-This prompt is sent to an LLM (e.g., Gemini 2.5 Flash), which returns a strictly formatted JSON payload containing the README, architecture pattern, resume bullets, and interview questions.
+This prompt is sent to an LLM (e.g., Gemini 2.5 Flash), which returns a strictly formatted JSON payload containing the documentation, architecture pattern and vulnerabilities, if any.
 
 ---
 
@@ -297,24 +297,19 @@ Frontend will start running on http://localhost:8081.
 
 * [x] Repository upload
 * [x] Tech stack detection
+* [x] Folder mapping
 * [x] Repository summaries
 * [x] README generation
 
 ### Phase 2
 
 * [x] Beacon (RAG Chat)
-* [x] Folder mapping
-* [x] Resume bullet generation
-* [x] Interview question generation
-
-### Phase 3
-
 * [ ] Architecture visualization
 * [ ] Dependency graphs
 * [ ] Technical debt heatmaps
 * [ ] Code health scoring
 
-### Phase 4
+### Phase 3
 
 * [ ] Contributor onboarding assistant
 * [ ] Good first issue generation
